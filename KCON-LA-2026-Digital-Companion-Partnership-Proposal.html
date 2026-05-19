@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+<title>KCON LA 2026 × Pocket Twin Digital Companion Proposal</title>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<style>
+  :root{
+    /* KCON SOUL CITY Festival Palette — sunset + soul-purple + neon cyan */
+    --paper:#FBFAF7;
+    --paper-2:#F4F1EB;
+    --ink:#1A1714;
+    --ink-soft:#4A4239;
+    --ink-faint:#8A8275;
+    --primary:#F08A4B;
+    --primary-soft:#FDE4D2;
+    --primary-deep:#C76E33;
+    --soul:#7C5AC9;
+    --soul-soft:#E5DCF5;
+    --soul-deep:#5A3FA0;
+    --cyan:#4FB8C4;
+    --cyan-soft:#D6F0F2;
+    --cyan-deep:#3A8E98;
+    --line:#E5DFD3;
+    --line-soft:#EDE8DC;
+    --ok:#3B8E5A;
+    --warn:#C97A2D;
+    --risk:#B43F3F;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{background:var(--paper);color:var(--ink);font-family:'Pretendard',sans-serif;font-feature-settings:'ss01','ss02';font-weight:400;line-height:1.7;}
+
+  .doc{display:grid;grid-template-columns:248px 1fr;max-width:1380px;margin:0 auto;position:relative;}
+
+  .draft-stamp{
+    position:fixed;top:18px;right:24px;z-index:50;
+    padding:6px 14px;background:rgba(240,138,75,.96);color:#fff;
+    border-radius:3px;font-size:.6rem;letter-spacing:.32em;font-weight:700;
+    text-transform:uppercase;box-shadow:0 2px 8px rgba(0,0,0,.15);
+  }
+
+  .toc{position:sticky;top:0;height:100vh;overflow-y:auto;border-right:1px solid var(--line);padding:36px 24px;background:var(--paper);}
+  .toc .brand-mark{font-size:.58rem;letter-spacing:.32em;color:var(--primary);font-weight:700;text-transform:uppercase;margin-bottom:6px;}
+  .toc .brand-title{font-size:.94rem;letter-spacing:-.01em;font-weight:600;line-height:1.4;color:var(--ink);margin-bottom:22px;}
+  .toc .brand-title em{font-style:normal;color:var(--soul);font-weight:500;}
+  .toc .section-head{font-size:.56rem;letter-spacing:.32em;color:var(--primary-deep);font-weight:700;text-transform:uppercase;margin:14px 0 6px;padding-bottom:6px;border-bottom:1px solid var(--primary);}
+  .toc .section-head.appendix{color:var(--ink-faint);border-bottom-color:var(--line);}
+  .toc ol{list-style:none;margin:0;padding:0;}
+  .toc ol li{margin-bottom:1px;}
+  .toc ol li a{display:flex;align-items:baseline;gap:8px;padding:6px 6px;font-size:.7rem;color:var(--ink-soft);text-decoration:none;border-radius:3px;transition:all .15s ease;font-weight:400;line-height:1.4;}
+  .toc ol li a:hover{background:var(--paper-2);color:var(--ink);}
+  .toc ol li a.active{background:var(--primary-soft);color:var(--primary-deep);font-weight:500;}
+  .toc ol li a .num{color:var(--primary);font-weight:700;font-size:.56rem;letter-spacing:.12em;flex-shrink:0;min-width:24px;}
+  .toc ol.appendix-list li a .num{color:var(--ink-faint);}
+  .toc ol.appendix-list li a{font-size:.66rem;color:var(--ink-faint);}
+  .toc ol.appendix-list li a.active{color:var(--soul-deep);background:var(--soul-soft);}
+  .toc .meta{margin-top:24px;padding-top:20px;border-top:1px solid var(--line);font-size:.64rem;color:var(--ink-faint);line-height:1.7;font-weight:400;}
+  .toc .meta .label{font-size:.52rem;letter-spacing:.22em;color:var(--primary);font-weight:700;text-transform:uppercase;margin-bottom:2px;margin-top:8px;}
+
+  .main{padding:0 56px 64px;max-width:920px;margin:0 auto;}
+
+  /* Cover — SOUL CITY Festival */
+  .cover{margin:0 -56px 8px;padding:84px 56px 68px;background:linear-gradient(135deg, #1A1228 0%, #2D1A3F 25%, #5A3F70 55%, #C76E33 90%, #F08A4B 100%);color:#fff;border-bottom:1px solid var(--line);position:relative;overflow:hidden;}
+  .cover::before{content:"";position:absolute;top:-50%;right:-20%;width:80%;height:200%;background:radial-gradient(ellipse at center, rgba(240,138,75,.25) 0%, transparent 60%);pointer-events:none;}
+  .cover::after{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg, transparent 0%, var(--cyan) 20%, var(--soul) 45%, var(--primary) 75%, transparent 100%);}
+  .cover-pre{font-size:.6rem;letter-spacing:.4em;color:var(--primary);font-weight:700;text-transform:uppercase;margin-bottom:14px;position:relative;}
+  .cover-title-en{font-weight:300;font-size:clamp(1.7rem,3.2vw,2.4rem);letter-spacing:-0.02em;line-height:1.22;color:#fff;margin-bottom:14px;position:relative;}
+  .cover-title-en .accent{color:var(--primary);font-weight:400;}
+  .cover-title-ko{font-weight:300;font-size:clamp(1rem,1.8vw,1.3rem);letter-spacing:-0.018em;line-height:1.55;color:rgba(255,255,255,.85);margin-bottom:18px;position:relative;}
+  .cover-sub{font-size:.88rem;color:rgba(255,255,255,.7);font-weight:400;margin-bottom:28px;position:relative;line-height:1.65;max-width:620px;}
+  .cover-tag{font-size:.98rem;color:#FFD9A8;font-style:italic;font-weight:400;margin-bottom:36px;position:relative;line-height:1.6;}
+  .cover-meta{display:flex;justify-content:flex-start;margin-top:32px;padding-top:24px;border-top:1px solid rgba(240,138,75,.3);position:relative;}
+  .meta-item .lab{font-size:.55rem;letter-spacing:.36em;color:var(--primary);font-weight:700;text-transform:uppercase;margin-bottom:6px;}
+  .meta-item .val{font-size:.96rem;color:#fff;font-weight:500;line-height:1.5;}
+
+  section{padding:54px 0 8px;border-bottom:1px solid var(--line-soft);}
+  section:last-child{border-bottom:none;}
+  .page-num{display:flex;align-items:center;gap:14px;margin-bottom:14px;}
+  .page-num .line{width:32px;height:1px;background:var(--primary);}
+  .page-num span{font-size:.58rem;letter-spacing:.32em;color:var(--primary-deep);font-weight:700;text-transform:uppercase;}
+  .page-num.appendix .line{background:var(--soul);}
+  .page-num.appendix span{color:var(--soul-deep);}
+  .section-title{font-weight:200;font-size:clamp(1.5rem,2.4vw,1.95rem);letter-spacing:-0.02em;line-height:1.26;color:var(--ink);margin-bottom:8px;}
+  .section-title strong{font-weight:400;color:var(--primary-deep);}
+  .section-subtitle{font-size:.9rem;color:var(--ink-faint);font-weight:400;letter-spacing:.02em;margin-bottom:24px;font-style:italic;}
+
+  h2{font-weight:500;font-size:1.06rem;color:var(--ink);margin:30px 0 12px;letter-spacing:-0.018em;display:flex;align-items:baseline;gap:14px;}
+  h2 .nb{font-weight:700;font-size:.66rem;letter-spacing:.22em;color:var(--primary-deep);text-transform:uppercase;flex-shrink:0;}
+  h3{font-weight:500;font-size:.95rem;color:var(--ink);margin:22px 0 10px;letter-spacing:-0.01em;}
+
+  p{margin-bottom:14px;color:var(--ink-soft);font-weight:400;font-size:.9rem;line-height:1.78;}
+  p b{color:var(--ink);font-weight:600;}
+  p em{font-style:normal;color:var(--primary-deep);font-weight:500;}
+  ul,ol{margin:10px 0 14px 22px;color:var(--ink-soft);}
+  ul li,ol li{margin-bottom:6px;font-size:.88rem;line-height:1.72;}
+
+  blockquote{margin:20px 0;padding:18px 24px;border-left:3px solid var(--soul);background:var(--paper-2);font-weight:400;color:var(--ink);font-size:.92rem;line-height:1.7;border-radius:0 3px 3px 0;}
+  blockquote b{color:var(--soul-deep);font-weight:600;}
+
+  .hero-msg{
+    margin:24px 0;padding:34px 32px;
+    background:linear-gradient(135deg, #1A1228 0%, #2D1A3F 50%, #4F2A55 100%);
+    color:#fff;border-radius:6px;position:relative;overflow:hidden;
+  }
+  .hero-msg::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg, transparent 0%, var(--cyan) 20%, var(--soul) 45%, var(--primary) 75%, transparent 100%);}
+  .hero-msg .lab{font-size:.55rem;letter-spacing:.32em;color:var(--primary);font-weight:700;text-transform:uppercase;margin-bottom:14px;}
+  .hero-msg .big{font-weight:300;font-size:clamp(1.1rem,1.9vw,1.4rem);line-height:1.65;color:#fff;letter-spacing:-0.005em;}
+  .hero-msg .big .accent{color:var(--primary);font-weight:500;}
+  .hero-msg .big .soul{color:#B89BE8;font-weight:500;}
+  .hero-msg .big .cyan{color:var(--cyan);font-weight:500;}
+
+  .soul-callout{
+    margin:24px 0;padding:32px 36px;
+    background:linear-gradient(135deg, var(--soul-soft) 0%, var(--primary-soft) 60%, var(--cyan-soft) 100%);
+    border-radius:6px;text-align:center;border:1px solid var(--line);
+  }
+  .soul-callout .stamp{font-size:.6rem;letter-spacing:.36em;color:var(--soul-deep);font-weight:700;text-transform:uppercase;margin-bottom:14px;}
+  .soul-callout .key-msg{font-weight:300;font-size:clamp(1.15rem,2vw,1.5rem);letter-spacing:-0.01em;line-height:1.45;color:var(--ink);}
+  .soul-callout .key-msg .ac{color:var(--primary-deep);font-weight:500;}
+  .soul-callout .key-msg .pu{color:var(--soul-deep);font-weight:500;}
+  .soul-callout .key-msg .cy{color:var(--cyan-deep);font-weight:500;}
+
+  .metric-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0;}
+  .metric{padding:22px 24px;background:#fff;border:1px solid var(--line);border-radius:3px;border-top:3px solid var(--primary);}
+  .metric .lab{font-size:.54rem;letter-spacing:.3em;color:var(--primary-deep);font-weight:700;text-transform:uppercase;margin-bottom:10px;}
+  .metric .stat{font-weight:200;font-size:2rem;color:var(--ink);letter-spacing:-0.03em;line-height:1;margin-bottom:6px;}
+  .metric .stat.primary{color:var(--primary-deep);}
+  .metric .stat .unit{font-size:.84rem;font-weight:400;color:var(--ink-faint);margin-left:4px;letter-spacing:0;}
+  .metric h4{font-weight:600;font-size:.86rem;color:var(--ink);margin:6px 0;letter-spacing:-0.01em;}
+  .metric p{font-size:.76rem;line-height:1.55;color:var(--ink-soft);font-weight:300;margin-top:6px;margin-bottom:0;}
+
+  .pillar-grid{display:grid;grid-template-columns:1fr;gap:10px;margin:22px 0;}
+  .pillar{display:grid;grid-template-columns:46px 1fr;gap:18px;padding:20px 24px;background:#fff;border:1px solid var(--line);border-radius:3px;align-items:start;}
+  .pillar .num{font-weight:200;font-size:1.5rem;color:var(--primary);line-height:1;letter-spacing:-0.02em;}
+  .pillar .body h4{font-weight:600;font-size:.95rem;color:var(--ink);margin-bottom:6px;letter-spacing:-0.01em;}
+  .pillar .body p{font-size:.84rem;line-height:1.65;color:var(--ink-soft);margin:0 0 8px;}
+  .pillar .body .kpi-tag{display:inline-block;padding:3px 10px;border-radius:3px;background:var(--primary-soft);color:var(--primary-deep);font-size:.66rem;letter-spacing:.06em;font-weight:600;}
+
+  .theme-table{width:100%;border-collapse:collapse;margin:22px 0;font-size:.88rem;}
+  .theme-table th{padding:13px 14px;font-weight:600;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;text-align:left;border-bottom:2px solid var(--soul);}
+  .theme-table th.kcon-col{background:var(--soul-soft);color:var(--soul-deep);}
+  .theme-table th.pt-col{background:var(--primary-soft);color:var(--primary-deep);}
+  .theme-table td{padding:14px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-soft);font-weight:400;line-height:1.65;}
+  .theme-table td:first-child{font-weight:600;color:var(--soul-deep);width:42%;background:#FAF6FF;}
+  .theme-table td:last-child{background:#FFF9F3;color:var(--ink);}
+  .theme-table td b{color:var(--primary-deep);}
+
+  .scope-table{width:100%;border-collapse:collapse;margin:22px 0;font-size:.85rem;}
+  .scope-table th{padding:12px 14px;background:var(--paper-2);font-weight:600;font-size:.66rem;letter-spacing:.18em;color:var(--primary-deep);text-transform:uppercase;text-align:left;border-bottom:1.5px solid var(--primary);}
+  .scope-table td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-soft);font-weight:400;line-height:1.65;}
+  .scope-table td.in-cell{background:#F2F8F0;}
+  .scope-table td.out-cell{background:#FCEEEE;}
+  .scope-table td.next-cell{background:var(--soul-soft);}
+  .scope-table td b{color:var(--ink);}
+  .scope-table .mark{display:inline-block;width:18px;height:18px;border-radius:50%;text-align:center;line-height:18px;font-size:.7rem;font-weight:700;margin-right:8px;color:#fff;}
+  .scope-table .mark.ok{background:var(--ok);}
+  .scope-table .mark.no{background:var(--risk);}
+  .scope-table .mark.next{background:var(--soul);}
+
+  .biz-options{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0;}
+  .biz-option{padding:22px 22px;background:#fff;border:1px solid var(--line);border-radius:4px;position:relative;}
+  .biz-option.recommended{border:2px solid var(--primary);background:linear-gradient(180deg, #FFF8F3 0%, #fff 100%);}
+  .biz-option .opt-tag{font-size:.56rem;letter-spacing:.28em;font-weight:700;text-transform:uppercase;margin-bottom:6px;color:var(--ink-faint);}
+  .biz-option .opt-tag.rec{color:var(--primary-deep);}
+  .biz-option .rec-badge{position:absolute;top:-10px;right:14px;padding:3px 12px;background:var(--primary);color:#fff;border-radius:3px;font-size:.56rem;letter-spacing:.16em;font-weight:700;text-transform:uppercase;}
+  .biz-option h4{font-weight:600;font-size:.92rem;color:var(--ink);margin-bottom:10px;letter-spacing:-0.01em;}
+  .biz-option .pro{font-size:.78rem;color:var(--ok);font-weight:500;margin:6px 0 2px;}
+  .biz-option .con{font-size:.78rem;color:var(--risk);font-weight:500;margin:2px 0;}
+  .biz-option p{font-size:.8rem;margin-bottom:6px;}
+
+  .week-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:22px 0;}
+  .week-cell{padding:18px 16px;background:#fff;border:1px solid var(--line);}
+  .week-cell:not(:last-child){border-right:none;}
+  .week-cell .wk{font-size:.6rem;letter-spacing:.22em;color:var(--primary-deep);font-weight:700;text-transform:uppercase;margin-bottom:6px;}
+  .week-cell h5{font-weight:600;font-size:.86rem;color:var(--ink);margin-bottom:8px;letter-spacing:-0.01em;}
+  .week-cell ul{margin:0 0 0 16px;}
+  .week-cell ul li{font-size:.74rem;color:var(--ink-soft);margin-bottom:3px;line-height:1.5;}
+
+  /* Appendix divider */
+  .appendix-divider{
+    margin:60px -56px 24px;padding:72px 56px;
+    background:linear-gradient(135deg, var(--paper-2) 0%, var(--soul-soft) 100%);
+    border-top:1px solid var(--soul);border-bottom:1px solid var(--soul);
+    text-align:center;
+  }
+  .appendix-divider .lab{font-size:.58rem;letter-spacing:.5em;color:var(--soul-deep);font-weight:700;text-transform:uppercase;margin-bottom:14px;}
+  .appendix-divider h2{font-weight:200;font-size:clamp(2rem,3vw,2.6rem);color:var(--ink);letter-spacing:-0.02em;margin:0;display:block;}
+  .appendix-divider h2 strong{font-weight:400;color:var(--soul-deep);}
+  .appendix-divider p{margin:14px auto 0;max-width:560px;font-size:.86rem;color:var(--ink-soft);font-style:italic;}
+
+  section.appendix{background:transparent;}
+  section.appendix .section-title strong{color:var(--soul-deep);}
+  section.appendix h2 .nb{color:var(--soul-deep);}
+
+  .journey-dual{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0;}
+  .journey-col{padding:24px 26px;background:#fff;border:1px solid var(--line);border-radius:6px;border-top:4px solid var(--primary);}
+  .journey-col.onsite{border-top-color:var(--primary);}
+  .journey-col.remote{border-top-color:var(--soul);}
+  .journey-col .tag{font-size:.58rem;letter-spacing:.3em;font-weight:700;text-transform:uppercase;margin-bottom:10px;}
+  .journey-col.onsite .tag{color:var(--primary-deep);}
+  .journey-col.remote .tag{color:var(--soul-deep);}
+  .journey-col h4{font-weight:600;font-size:1rem;color:var(--ink);margin-bottom:14px;letter-spacing:-0.01em;}
+  .journey-col ol{margin:0 0 0 20px;padding:0;}
+  .journey-col ol li{font-size:.84rem;color:var(--ink-soft);line-height:1.6;margin-bottom:10px;}
+  .journey-col ol li b{color:var(--ink);font-weight:600;display:block;margin-bottom:2px;}
+
+  .package-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:22px 0;}
+  .package{padding:22px 24px;background:#fff;border:1px solid var(--line);border-radius:4px;border-top:3px solid var(--primary);}
+  .package.soul{border-top-color:var(--soul);}
+  .package.cyan{border-top-color:var(--cyan);}
+  .package .pkg-num{font-size:.6rem;letter-spacing:.28em;color:var(--primary-deep);font-weight:700;text-transform:uppercase;margin-bottom:6px;}
+  .package.soul .pkg-num{color:var(--soul-deep);}
+  .package.cyan .pkg-num{color:var(--cyan-deep);}
+  .package h4{font-weight:600;font-size:.95rem;color:var(--ink);margin-bottom:8px;letter-spacing:-0.01em;}
+  .package ul{margin:0 0 0 18px;}
+  .package ul li{font-size:.82rem;color:var(--ink-soft);line-height:1.6;margin-bottom:3px;}
+
+  .badge-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0;}
+  .badge-card{padding:14px 16px;background:linear-gradient(135deg, var(--paper-2) 0%, var(--soul-soft) 100%);border-radius:4px;border:1px solid var(--line);text-align:center;}
+  .badge-card .b-name{font-size:.78rem;font-weight:600;color:var(--soul-deep);letter-spacing:-0.01em;}
+  .badge-card .b-cond{font-size:.7rem;color:var(--ink-faint);margin-top:4px;}
+
+  .channel-roles{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0;}
+  .role-card{padding:24px 26px;border-radius:6px;color:#fff;}
+  .role-card.kcon-role{background:linear-gradient(135deg, #3D1F4F 0%, #7C5AC9 100%);}
+  .role-card.pt-role{background:linear-gradient(135deg, #C76E33 0%, #F08A4B 100%);}
+  .role-card .tag{font-size:.55rem;letter-spacing:.3em;color:rgba(255,255,255,.85);font-weight:700;text-transform:uppercase;margin-bottom:8px;}
+  .role-card h3{font-weight:400;font-size:1.25rem;color:#fff;margin:0 0 10px;letter-spacing:-0.01em;}
+  .role-card ul{margin:0 0 0 18px;color:#fff;}
+  .role-card ul li{font-size:.78rem;color:rgba(255,255,255,.92);line-height:1.6;margin-bottom:4px;}
+
+  .kpi-dashboard{margin:22px 0;background:var(--paper-2);border-radius:6px;padding:24px;border:1px solid var(--line);}
+  .kpi-dashboard h3{margin-top:0;margin-bottom:12px;font-size:.7rem;letter-spacing:.22em;color:var(--primary-deep);font-weight:700;text-transform:uppercase;}
+  .kpi-row{display:grid;grid-template-columns:160px 1fr 180px;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);align-items:center;}
+  .kpi-row:last-child{border-bottom:none;}
+  .kpi-row .cat{font-size:.56rem;letter-spacing:.22em;color:var(--primary-deep);font-weight:700;text-transform:uppercase;}
+  .kpi-row .metric-name{font-size:.84rem;color:var(--ink);font-weight:500;}
+  .kpi-row .target{font-size:.86rem;color:var(--primary-deep);font-weight:600;text-align:right;font-variant-numeric:tabular-nums;}
+
+  .risk-table{width:100%;border-collapse:collapse;margin:22px 0;font-size:.82rem;}
+  .risk-table th{padding:11px 12px;background:var(--paper-2);font-weight:600;font-size:.62rem;letter-spacing:.16em;color:var(--primary-deep);text-transform:uppercase;text-align:left;border-bottom:1.5px solid var(--primary);}
+  .risk-table td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-soft);font-weight:400;line-height:1.6;}
+  .risk-table td:first-child{font-weight:600;color:var(--ink);width:22%;}
+  .risk-table td.impact-h{color:var(--risk);font-weight:600;}
+  .risk-table td.impact-m{color:var(--warn);font-weight:600;}
+  .risk-table .resp{background:var(--paper-2);font-style:italic;}
+
+  .assumption-note{
+    margin:14px 0;padding:12px 16px;
+    background:#FFF6E6;border-left:3px solid var(--warn);border-radius:0 3px 3px 0;
+    font-size:.76rem;color:var(--ink-soft);line-height:1.6;font-style:italic;
+  }
+  .assumption-note b{color:var(--warn);font-style:normal;}
+
+  .closing-box{margin:30px 0;padding:38px 42px;background:linear-gradient(135deg, #1A1228 0%, #2D1A3F 50%, #4F2A55 100%);color:#fff;border-radius:6px;text-align:center;position:relative;overflow:hidden;}
+  .closing-box::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg, transparent 0%, var(--cyan) 20%, var(--soul) 45%, var(--primary) 75%, transparent 100%);}
+  .closing-box blockquote{margin:0;background:transparent;border:none;padding:0;font-size:.98rem;line-height:1.85;color:#fff;font-style:normal;font-weight:300;}
+  .closing-box blockquote b{color:var(--primary);font-weight:500;}
+
+  .doc-footer{margin-top:64px;padding:28px 0;border-top:1px solid var(--line);text-align:center;}
+  .doc-footer p{font-size:.76rem;color:var(--ink-faint);margin-bottom:4px;font-weight:400;}
+  .doc-footer .note{margin-top:12px;font-size:.66rem;color:var(--ink-faint);font-style:italic;font-weight:300;}
+  .doc-footer .draft{display:inline-block;padding:4px 12px;border-radius:3px;background:var(--primary-soft);color:var(--primary-deep);font-size:.6rem;letter-spacing:.22em;font-weight:700;text-transform:uppercase;margin-top:12px;}
+
+  @media (max-width: 900px){
+    .doc{grid-template-columns:1fr;}
+    .toc{position:relative;height:auto;border-right:none;border-bottom:1px solid var(--line);padding:24px;}
+    .main{padding:0 28px 48px;}
+    .cover{margin:0 -28px 8px;padding:48px 28px;}
+    .appendix-divider{margin:40px -28px 24px;padding:48px 28px;}
+    .cover-meta{grid-template-columns:1fr 1fr;}
+    .metric-grid,.biz-options,.week-grid,.package-grid,.journey-dual,.channel-roles{grid-template-columns:1fr;}
+    .kpi-row{grid-template-columns:1fr;gap:4px;}
+    .badge-grid{grid-template-columns:repeat(2,1fr);}
+    .draft-stamp{top:auto;bottom:18px;right:18px;}
+  }
+  @media print{.toc,.draft-stamp{display:none;}.doc{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<div class="draft-stamp">Draft for Partnership Discussion</div>
+
+<div class="doc">
+
+<aside class="toc">
+  <div>
+    <div class="brand-mark">External Proposal · CJ ENM</div>
+    <div class="brand-title">KCON LA 2026<br/><em>× Pocket Twin<br/>Digital Companion</em></div>
+
+    <div class="section-head">Core Proposal</div>
+    <ol>
+      <li><a href="#cover-section"><span class="num">01</span><span>Cover</span></a></li>
+      <li><a href="#executive"><span class="num">02</span><span>Executive Summary</span></a></li>
+      <li><a href="#why-kcon"><span class="num">03</span><span>Why KCON, Why Now</span></a></li>
+      <li><a href="#theme-fit"><span class="num">04</span><span>Walk in SOUL CITY Fit</span></a></li>
+      <li><a href="#value"><span class="num">05</span><span>CJ ENM Value Proposition</span></a></li>
+      <li><a href="#pilot"><span class="num">06</span><span>Pilot Scope</span></a></li>
+      <li><a href="#business"><span class="num">07</span><span>Business Model</span></a></li>
+      <li><a href="#nextstep"><span class="num">08</span><span>Next Step & Message</span></a></li>
+    </ol>
+
+    <div class="section-head appendix">Appendix</div>
+    <ol class="appendix-list">
+      <li><a href="#a-journey"><span class="num">A1</span><span>User Journey</span></a></li>
+      <li><a href="#a-activation"><span class="num">A2</span><span>Activation Package</span></a></li>
+      <li><a href="#a-official"><span class="num">A3</span><span>Official Channel Integration</span></a></li>
+      <li><a href="#a-qr"><span class="num">A4</span><span>On-site QR & Badge</span></a></li>
+      <li><a href="#a-kpi"><span class="num">A5</span><span>KPI Dashboard</span></a></li>
+    </ol>
+  </div>
+  <div class="meta">
+    <div class="label">문서 종류</div>
+    Partnership Proposal Draft
+    <div class="label">버전</div>
+    v2.0 · May 2026
+    <div class="label">대상</div>
+    CJ ENM / KCON<br/>Partnership Team
+    <div class="label">작성</div>
+    Pocket Twin (코코네)<br/>Marketing & Partnerships
+  </div>
+</aside>
+
+<main class="main">
+
+<!-- ============================================== -->
+<!-- ============ CORE PROPOSAL ================== -->
+<!-- ============================================== -->
+
+<!-- 01 Cover -->
+<section class="cover" id="cover-section">
+  <div class="cover-pre">Pocket Twin × CJ ENM · KCON LA 2026 Partnership</div>
+  <h1 class="cover-title-en">KCON LA 2026<br/><span class="accent">× Pocket Twin</span><br/>Digital Companion Proposal</h1>
+  <p class="cover-title-ko">KCON LA 2026 현장·온라인 팬 여정을 확장하는<br/>포켓트윈 디지털 컴패니언 제안</p>
+  <p class="cover-sub">KCON의 "Walk in SOUL CITY" 경험을 모바일 아바타 공간으로 확장하는 글로벌 팬 참여 파트너십 제안</p>
+  <p class="cover-tag">"Walk in SOUL CITY,<br/>then build <b>your own SOUL MAP</b> in Pocket Twin."</p>
+
+  <div class="cover-meta">
+    <div class="meta-item"><div class="lab">For</div><div class="val">CJ ENM / KCON Partnership Team</div></div>
+  </div>
+</section>
+
+<!-- 02 Executive Summary -->
+<section id="executive">
+  <div class="page-num"><span class="line"></span><span>Core 02 · Executive Summary</span></div>
+  <h1 class="section-title">Executive <strong>Summary</strong></h1>
+  <p class="section-subtitle">왜 이 파트너십인가 — 한 페이지 요약</p>
+
+  <div class="hero-msg">
+    <div class="lab">Core Proposition</div>
+    <div class="big">KCON LA 2026은 단순한 콘서트가 아닌,<br/><span class="accent" style="white-space:nowrap;">K-pop</span> · <span class="accent" style="white-space:nowrap;">K-Beauty</span> · <span class="accent" style="white-space:nowrap;">K-Food</span> · <span class="accent" style="white-space:nowrap;">K-Story</span>를 포괄하는 <span class="soul" style="white-space:nowrap;">K-Lifestyle 팬 경험</span>입니다.<br/>포켓트윈은 이 경험을 모바일 아바타 공간으로 확장하여,<br/><span class="accent">현장 방문자와 비방문 글로벌 팬이 함께 참여하고 공유하는</span><br/><span class="cyan" style="white-space:nowrap;">디지털 컴패니언</span>이 됩니다.</div>
+  </div>
+
+  <h2><span class="nb">2.1</span>제안 요지</h2>
+  <p>2026 KCON LA의 공식 테마 <em>"Walk in SOUL CITY"</em>는 팬들이 K-SOUL이 담긴 도시를 탐험하고 자신만의 SOUL MAP을 만드는 여정입니다. 포켓트윈은 이 테마를 모바일 아바타 공간 안에서 <b>"My SOUL CITY in Pocket Twin"</b> 컨셉으로 확장하여, 8월 14–16일 LA 현장 방문자와 전 세계 비방문 팬을 하나의 미션 구조로 연결합니다.</p>
+
+  <h2><span class="nb">2.2</span>포켓트윈 운영 기반 — 검증된 4개국 팬덤 플랫폼</h2>
+
+  <div class="metric-grid">
+    <div class="metric">
+      <div class="lab">Japan · Core Market</div>
+      <div class="stat primary">17<span class="unit">만 DAU</span></div>
+      <h4>일본 일간 활성 사용자</h4>
+      <p>MAU 30만 · 2025년 매출 약 700억 원 · 안정적 유료화 능력 검증</p>
+    </div>
+    <div class="metric">
+      <div class="lab">Korea + Taiwan</div>
+      <div class="stat primary">2<span class="unit">만 DAU</span></div>
+      <h4>한국·대만 합산 사용자</h4>
+      <p>MAU 9만 · 2026년 예상 매출 약 150억 원 · K-pop 팬덤 반응 시장</p>
+    </div>
+    <div class="metric">
+      <div class="lab">English Version</div>
+      <div class="stat primary">2026.07<span class="unit"></span></div>
+      <h4>북미 영문판 런칭</h4>
+      <p>KCON LA 약 4주 전 런칭 · 글로벌 K-pop 팬덤 디지털 접점 형성</p>
+    </div>
+  </div>
+
+  <h2><span class="nb">2.3</span>CJ ENM에게 드리는 5가지 가치</h2>
+  <ol>
+    <li><b>KCON 현장 경험의 디지털 확장</b> · LA 방문자와 비방문 글로벌 팬을 하나의 미션 구조로 연결</li>
+    <li><b>K-Lifestyle 카테고리 강화</b> · K-Beauty · K-Food · K-Story를 아바타 아이템·룸·미션으로 확장</li>
+    <li><b>Z세대 UGC 확산</b> · 포토 프레임·SOUL MAP·아바타 룩 SNS 공유</li>
+    <li><b>공식 채널 유입 보조</b> · KCON 티켓·공식 콘텐츠·Mnet Plus·SNS로 CTA 라우팅</li>
+    <li><b>MAMA 사전 PoC</b> · 4개국 팬 참여·모더레이션·UGC 운영을 11월 MAMA 본 협업 전 사전 검증</li>
+  </ol>
+
+  <h2><span class="nb">2.4</span>접근 원칙</h2>
+  <ul>
+    <li><b>1년차 PoC 모델</b> — 콘서트 영상 직접 송출 없음 · 아티스트 IP 미사용 · K-Lifestyle 무드 중심</li>
+    <li><b>KCON 공식 채널 비경쟁</b> — 모든 공식 콘텐츠 소비는 CJ ENM 지정 채널로 연결</li>
+    <li><b>2년차 확장 옵션</b> — 성과 검증 후 현장 부스·아티스트·스폰서 미션·MAMA 연계 등으로 단계적 확장</li>
+  </ul>
+</section>
+
+<!-- 03 Why KCON, Why Now -->
+<section id="why-kcon">
+  <div class="page-num"><span class="line"></span><span>Core 03 · Why KCON, Why Now</span></div>
+  <h1 class="section-title">Why KCON, <strong>Why Now</strong></h1>
+  <p class="section-subtitle">왜 2026 KCON LA와 포켓트윈의 협업이 지금 의미 있는가</p>
+
+  <div class="pillar-grid">
+    <div class="pillar">
+      <div class="num">01</div>
+      <div class="body">
+        <h4>KCON LA 2026 일정·장소 확정</h4>
+        <p><b>2026년 8월 14일 ~ 16일 · LA 개최</b>. 장소는 <em>Crypto.com Arena 및 Los Angeles Convention Center</em>로, 콘서트와 컨벤션이 결합된 K-Lifestyle 종합 페스티벌.</p>
+      </div>
+    </div>
+    <div class="pillar">
+      <div class="num">02</div>
+      <div class="body">
+        <h4>"Walk in SOUL CITY" 테마와의 구조적 정합</h4>
+        <p>2026 KCON LA 공식 테마 <em>"Walk in SOUL CITY"</em>는 팬들이 K-SOUL 도시를 탐험하고 SOUL MAP을 만드는 여정. <b>포켓트윈의 아바타·룸·꾸미기·포토 프레임·UGC 기능</b>이 이 테마를 디지털로 확장하기에 구조적으로 정합.</p>
+      </div>
+    </div>
+    <div class="pillar">
+      <div class="num">03</div>
+      <div class="body">
+        <h4>현장 + 디지털 팬 여정 확장 수요</h4>
+        <p>KCON LA는 LA 현장 방문자 외에 <em>전 세계 수백만 비방문 팬</em>이 동시 참여하는 글로벌 이벤트. 두 그룹을 하나의 미션 구조로 연결하는 <b>디지털 컴패니언</b>의 필요성이 점점 커지고 있음.</p>
+      </div>
+    </div>
+    <div class="pillar">
+      <div class="num">04</div>
+      <div class="body">
+        <h4>K-Lifestyle 카테고리 확장 기회</h4>
+        <p>KCON은 K-pop을 넘어 <em>K-Beauty · K-Food · K-Story</em> 등 K-Lifestyle 전체로 확장 중. 포켓트윈의 <b>아바타 메이크업·룸 데코·스토리 카드 시스템</b>이 이 카테고리를 자연스럽게 디지털 미션화 가능.</p>
+      </div>
+    </div>
+    <div class="pillar">
+      <div class="num">05</div>
+      <div class="body">
+        <h4>2026 하반기 글로벌 팬덤 캠페인 체인</h4>
+        <p>KCON LA(8월) → MAMA Awards(11월)로 이어지는 <em>2026 하반기 CJ ENM K-pop 글로벌 캠페인 체인</em>에서, KCON 협업은 <b>4개국 팬 참여 운영의 사전 PoC</b>로 기능.</p>
+      </div>
+    </div>
+    <div class="pillar">
+      <div class="num">06</div>
+      <div class="body">
+        <h4>포켓트윈 영문판 타이밍 정합 (부수 효과)</h4>
+        <p>포켓트윈 영문판이 <em>2026년 7월 중순 북미 런칭</em> 예정이므로 KCON LA가 런칭 후 약 4주 내 만나는 첫 대형 K-Lifestyle 이벤트. <b>본 협업의 1차 가치는 KCON 팬 경험 확장이며, 영문판 활성화는 포켓트윈 측 내부 기대 효과로 부수적</b>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 Theme Fit -->
+<section id="theme-fit">
+  <div class="page-num"><span class="line"></span><span>Core 04 · Walk in SOUL CITY Fit</span></div>
+  <h1 class="section-title">Walk in SOUL CITY <strong>× Pocket Twin</strong></h1>
+  <p class="section-subtitle">KCON 공식 테마와 포켓트윈 기능의 구조적 연결성</p>
+
+  <div class="soul-callout">
+    <div class="stamp">Concept Statement</div>
+    <div class="key-msg">포켓트윈은 KCON LA의 <span class="pu">SOUL CITY</span>를 모바일 아바타 공간 안에 다시 구현하는 것이 아니라,<br/><span class="ac">팬들이 자신만의 SOUL MAP을 만들고 공유</span>하도록 돕는 <span class="cy">디지털 컴패니언</span>입니다.</div>
+  </div>
+
+  <h2><span class="nb">4.1</span>테마 매핑 — KCON Concept × Pocket Twin Extension</h2>
+
+  <table class="theme-table">
+    <thead>
+      <tr>
+        <th class="kcon-col">KCON LA 2026 Concept</th>
+        <th class="pt-col">Pocket Twin Extension</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>Walk in SOUL CITY</b></td>
+        <td><b>SOUL CITY Room / Festival Ground</b> — KCON LA 무드를 반영한 아바타 룸. LA + K-Lifestyle 감성 디지털 팬 공간.</td>
+      </tr>
+      <tr>
+        <td><b>SOUL MAP</b></td>
+        <td><b>My KCON SOUL MAP</b> — 미션 완료로 자신만의 SOUL MAP 완성. 개인별 KCON 참여 기록 + SNS 공유 자산.</td>
+      </tr>
+      <tr>
+        <td><b>K-Beauty</b></td>
+        <td><b>아바타 메이크업·헤어·뷰티 아이템 미션</b> — KCON-inspired 메이크업 룩, 헤어 스타일 등 K-Beauty 영역 완성.</td>
+      </tr>
+      <tr>
+        <td><b>K-Food</b></td>
+        <td><b>K-Food 룸 데코·테이블·친구 초대 미션</b> — K-Food 오브젝트 룸 데코, 테이블 세팅 미션.</td>
+      </tr>
+      <tr>
+        <td><b>K-Story</b></td>
+        <td><b>스토리 카드 수집·팬 여정 기록</b> — KCON LA 시즌 스토리 카드, 팬 여정 기록 아이템.</td>
+      </tr>
+      <tr>
+        <td><b>Concert & Artist Moment</b></td>
+        <td><b>Fan Room 리액션·포토 프레임·응원 스탬프</b> — 공식 영상 송출 없이 공연 전후 리액션 공간.</td>
+      </tr>
+      <tr>
+        <td><b>Festival Ground</b></td>
+        <td><b>현장 QR 체크인·디지털 배지·비방문 팬 참여 룸</b> — 현장 방문자와 원격 팬 단일 미션 구조 연결.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <blockquote>본 매핑은 <em>KCON 공식 테마를 침해하거나 모방하는 것이 아니라</em>, 팬들이 그 테마를 자신의 디지털 공간에서 자율적으로 표현·확장할 수 있는 도구를 제공합니다.</blockquote>
+</section>
+
+<!-- 05 CJ ENM Value Proposition -->
+<section id="value">
+  <div class="page-num"><span class="line"></span><span>Core 05 · CJ ENM Value Proposition</span></div>
+  <h1 class="section-title">CJ ENM <strong>Value Proposition</strong></h1>
+  <p class="section-subtitle">KCON이 얻는 5가지 전략적 가치</p>
+
+  <p>본 파트너십이 CJ ENM과 KCON에 제공하는 핵심 가치는 다음과 같습니다. 각 항목은 측정 가능한 KPI 단위로 설계됩니다 <em>(상세 KPI 가정치는 Appendix A5 참조)</em>.</p>
+
+  <div class="pillar-grid">
+    <div class="pillar">
+      <div class="num">01</div>
+      <div class="body">
+        <h4>KCON 현장 경험의 디지털 확장</h4>
+        <p>LA 현장 방문자와 비방문 글로벌 팬을 <em>하나의 SOUL MAP 미션 구조</em>로 연결. 현장 방문이 불가한 글로벌 팬도 동등한 KCON 시즌 참여 경험을 보유.</p>
+        <span class="kpi-tag">KPI · 현장 QR 체크인 / 디지털 배지 발급 / 원격 참여자</span>
+      </div>
+    </div>
+    <div class="pillar">
+      <div class="num">02</div>
+      <div class="body">
+        <h4>K-Lifestyle 카테고리 강화</h4>
+        <p>K-Beauty · K-Food · K-Story를 단순 부스가 아닌 <em>아바타 아이템·룸·미션</em>으로 확장. 팬들이 직접 체험하고 콘텐츠를 만들어내는 구조.</p>
+        <span class="kpi-tag">KPI · 카테고리별 미션 참여율 / 아이템 획득 수</span>
+      </div>
+    </div>
+    <div class="pillar">
+      <div class="num">03</div>
+      <div class="body">
+        <h4>Z세대 UGC 확산</h4>
+        <p>포토 프레임·SOUL MAP·아바타 룩·친구 룸이 <em>X · Instagram · TikTok으로 자발 확산</em>되어 KCON 브랜드의 디지털 도달 확장.</p>
+        <span class="kpi-tag">KPI · UGC 생성 / SNS 공유 / 해시태그 도달</span>
+      </div>
+    </div>
+    <div class="pillar">
+      <div class="num">04</div>
+      <div class="body">
+        <h4>공식 채널 유입 보조</h4>
+        <p>KCON 티켓·공식 콘텐츠·Mnet Plus·공식 SNS로의 <em>CTA 라우팅</em>을 통해 공식 트래픽 직접 견인. <b>경쟁 채널이 아닌 유입 보조 채널</b>로 기능.</p>
+        <span class="kpi-tag">KPI · 공식 CTA 클릭 / 국가별 클릭 / 콘텐츠 전환율</span>
+      </div>
+    </div>
+    <div class="pillar">
+      <div class="num">05</div>
+      <div class="body">
+        <h4>MAMA 사전 PoC</h4>
+        <p>4개국 팬 참여·모더레이션·UGC·룸 기반 운영을 <em>11월 MAMA 본 협업 전 사전 검증</em>. 양사 모두에 학습 데이터가 누적되는 구조.</p>
+        <span class="kpi-tag">KPI · 국가별 참여 / 운영 안정성 / 신고·모더레이션 처리율</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="assumption-note"><b>Note</b> · 위 5가지는 본 파트너십의 <em>CJ ENM 측 가치</em>입니다. 포켓트윈 측 내부 기대 효과(영문판 활성화 등)는 부수적이며, 본 제안의 우선 가치는 KCON 팬 경험 확장입니다.</div>
+</section>
+
+<!-- 06 Pilot Scope -->
+<section id="pilot">
+  <div class="page-num"><span class="line"></span><span>Core 06 · Pilot Scope</span></div>
+  <h1 class="section-title">Pilot <strong>Scope</strong></h1>
+  <p class="section-subtitle">2026년 1년차 PoC 범위 + 2년차 확장 옵션</p>
+
+  <p>1년차는 저위험 PoC로 출발하여 성과 검증 후 2년차에 단계적 확장합니다.</p>
+
+  <table class="scope-table">
+    <thead>
+      <tr>
+        <th style="width:33%;">✓ 1년차 포함</th>
+        <th style="width:33%;">✗ 1년차 제외</th>
+        <th style="width:34%;">→ 2년차 확장</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="in-cell">
+          <div><span class="mark ok">✓</span><b>KCON LA 2026 Digital Companion 캠페인 타이틀</b></div>
+          <div style="margin-top:8px;"><span class="mark ok">✓</span>My SOUL CITY Room</div>
+          <div style="margin-top:8px;"><span class="mark ok">✓</span>SOUL MAP Mission</div>
+          <div style="margin-top:8px;"><span class="mark ok">✓</span>KCON Digital Badge</div>
+          <div style="margin-top:8px;"><span class="mark ok">✓</span>K-Lifestyle Avatar Items</div>
+          <div style="margin-top:8px;"><span class="mark ok">✓</span>KCON Photo Frame</div>
+          <div style="margin-top:8px;"><span class="mark ok">✓</span>Fan Room Reaction</div>
+          <div style="margin-top:8px;"><span class="mark ok">✓</span>Official Channel CTA</div>
+          <div style="margin-top:8px;"><span class="mark ok">✓</span>현장 QR 체크인 (협의 옵션)</div>
+          <div style="margin-top:8px;"><span class="mark ok">✓</span>국가별 참여 리포트</div>
+          <div style="margin-top:8px;"><span class="mark ok">✓</span>4개국 언어 모더레이션</div>
+        </td>
+        <td class="out-cell">
+          <div><span class="mark no">✗</span><b>KCON 콘서트 영상 직접 송출</b></div>
+          <div style="margin-top:8px;"><span class="mark no">✗</span>아티스트 이미지·이름·음성·로고</div>
+          <div style="margin-top:8px;"><span class="mark no">✗</span>공식 아티스트 가챠</div>
+          <div style="margin-top:8px;"><span class="mark no">✗</span>공연 실황 화면 삽입</div>
+          <div style="margin-top:8px;"><span class="mark no">✗</span>방송 화면·무대 실시간 연동</div>
+          <div style="margin-top:8px;"><span class="mark no">✗</span>공식 미트앤그릿 대체 경험</div>
+          <div style="margin-top:8px;"><span class="mark no">✗</span>현장 부스 운영 확정 표현</div>
+          <div style="margin-top:8px;"><span class="mark no">✗</span>"KCON 공식 파트너" 확정 표현</div>
+        </td>
+        <td class="next-cell">
+          <div><span class="mark next">→</span><b>공식 현장 부스 연계</b></div>
+          <div style="margin-top:8px;"><span class="mark next">→</span>아티스트·소속사 협업</div>
+          <div style="margin-top:8px;"><span class="mark next">→</span>KCON Digital Passport 고도화</div>
+          <div style="margin-top:8px;"><span class="mark next">→</span>스폰서 브랜드 미션</div>
+          <div style="margin-top:8px;"><span class="mark next">→</span>오프라인 리워드 교환</div>
+          <div style="margin-top:8px;"><span class="mark next">→</span>MAMA / KCON 통합 글로벌 팬덤 프로그램</div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p style="margin-top:14px;font-size:.84rem;color:var(--ink-faint);">→ 패키지별 상세: <b>Appendix A2 · Activation Package</b></p>
+</section>
+
+<!-- 07 Business Model -->
+<section id="business">
+  <div class="page-num"><span class="line"></span><span>Core 07 · Business Model</span></div>
+  <h1 class="section-title">Business <strong>Model</strong></h1>
+  <p class="section-subtitle">3가지 수익 구조 옵션 (협의 가능 범위)</p>
+
+  <div class="biz-options">
+    <div class="biz-option">
+      <div class="opt-tag">Option A</div>
+      <h4>Fixed Partnership Fee</h4>
+      <p>포켓트윈이 KCON 브랜드 사용 및 캠페인 참여에 대한 <b>고정 파트너십 비용</b>을 CJ ENM에 지급.</p>
+      <p class="pro">+ CJ ENM 수익 안정성</p>
+      <p class="con">– 포켓트윈 초기 부담 증가</p>
+      <p class="con">– 성과 미달 시 학습 자산 한정</p>
+    </div>
+    <div class="biz-option recommended">
+      <div class="rec-badge">Recommended</div>
+      <div class="opt-tag rec">Option C · Hybrid</div>
+      <h4>MG + Revenue Share + Sponsor Ext.</h4>
+      <p><b>최소 보장금 + 초과 매출 쉐어 + 스폰서 패키지 확장</b>. 안정성과 성장 업사이드 동시 확보.</p>
+      <p class="pro">+ CJ ENM 안정성 (보장금)</p>
+      <p class="pro">+ 성과 연동 업사이드</p>
+      <p class="pro">+ 스폰서·QR 패키지 확장 옵션</p>
+      <p class="pro">+ 1년차 PoC에 적합한 균형</p>
+    </div>
+    <div class="biz-option">
+      <div class="opt-tag">Option B</div>
+      <h4>Revenue Share</h4>
+      <p>KCON-branded · KCON-inspired 디지털 아이템 <b>순매출의 일부</b>를 CJ ENM과 배분.</p>
+      <p class="pro">+ 순수 성과 연동 구조</p>
+      <p class="con">– 초기 수익 예측 어려움</p>
+      <p class="con">– CJ ENM 안정성 측면 약점</p>
+    </div>
+  </div>
+
+  <blockquote><b>제안</b> · 1년차는 <em>Option C — Hybrid Model</em>을 기준으로 최소 보장금·승인 범위 내 디지털 아이템 매출 쉐어·스폰서/현장 QR 패키지 확장 가능성을 함께 검토하는 구조가 가장 현실적이라 판단합니다.</blockquote>
+</section>
+
+<!-- 08 Next Step + Final Message -->
+<section id="nextstep">
+  <div class="page-num"><span class="line"></span><span>Core 08 · Next Step</span></div>
+  <h1 class="section-title">4-Week <strong>Next Step</strong></h1>
+  <p class="section-subtitle">CJ ENM 미팅 전후의 실행 계획</p>
+
+  <div class="week-grid">
+    <div class="week-cell">
+      <div class="wk">Week 1</div>
+      <h5>Proposal Alignment</h5>
+      <ul>
+        <li>CJ ENM 내부 검토용 제안서 제출</li>
+        <li>KCON 브랜드 사용 가능 범위 1차 확인</li>
+        <li>공식 채널 CTA · 현장 QR 가능성 확인</li>
+        <li>"Walk in SOUL CITY" 테마 적용 범위 확인</li>
+      </ul>
+    </div>
+    <div class="week-cell">
+      <div class="wk">Week 2</div>
+      <h5>Rights & Scope Workshop</h5>
+      <ul>
+        <li>KCON-branded vs KCON-inspired 자산 범위 협의</li>
+        <li>아티스트 IP 제외 범위 확정</li>
+        <li>포토 프레임·디지털 배지·SOUL MAP 승인 범위</li>
+        <li>법무·브랜드 가이드 확인</li>
+      </ul>
+    </div>
+    <div class="week-cell">
+      <div class="wk">Week 3</div>
+      <h5>Pilot Design</h5>
+      <ul>
+        <li>1년차 PoC 범위 확정</li>
+        <li>My SOUL CITY Room · SOUL MAP Mission · QR 구조 설계</li>
+        <li>KPI 대시보드 초안 확정</li>
+        <li>4개국 운영 일정 정리</li>
+      </ul>
+    </div>
+    <div class="week-cell">
+      <div class="wk">Week 4</div>
+      <h5>Commercial Discussion</h5>
+      <ul>
+        <li>파트너십 비용 또는 수익 배분 모델 협의</li>
+        <li>일정·운영 리소스·승인 프로세스 확정</li>
+        <li>계약 / LOI / MOU 검토</li>
+        <li>최종 합의안 도출</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2><span class="nb">8.1</span>최종 메시지</h2>
+  <div class="closing-box">
+    <blockquote>"포켓트윈은 KCON 콘서트 영상을 직접 송출하지 않습니다.<br/><br/>KCON 공식 채널과 현장 경험을 중심으로,<br/>포켓트윈은 <b>아바타 룸 · 디지털 체크인 · SOUL MAP 미션 · K-Lifestyle 아이템 · 포토 프레임 · UGC 공유</b>를 제공하는<br/><b>디지털 컴패니언 공간</b>입니다.<br/><br/>1년차는 아티스트 IP를 제외한 저위험 PoC로 시작하고,<br/>성과 검증 후 2년차부터 <b>현장 부스·스폰서 브랜드 미션·아티스트·소속사 협업·MAMA 연계 글로벌 팬덤 프로그램</b>으로 확장할 수 있습니다."</blockquote>
+  </div>
+</section>
+
+<!-- ============================================== -->
+<!-- ============ APPENDIX DIVIDER =============== -->
+<!-- ============================================== -->
+<div class="appendix-divider">
+  <div class="lab">— End of Core Proposal —</div>
+  <h2>Appendix · <strong>상세 자료</strong></h2>
+  <p>법무 · 브랜드 · 운영 · 사업 각 팀의 심층 검토를 위한 7개 보충 섹션. 핵심 의사결정은 Core 1–8 페이지로 충분히 가능합니다.</p>
+</div>
+
+<!-- A1 User Journey -->
+<section id="a-journey" class="appendix">
+  <div class="page-num appendix"><span class="line"></span><span>Appendix A1 · User Journey</span></div>
+  <h1 class="section-title">User <strong>Journey</strong></h1>
+  <p class="section-subtitle">현장 방문자(On-site) · 비방문 글로벌 팬(Remote) 분리 설계</p>
+
+  <p>KCON LA는 <em>현장성과 글로벌 동시 참여</em>가 공존하는 이벤트입니다. 본 파트너십은 두 그룹의 여정을 분리 설계하되 <b>하나의 SOUL MAP 미션 구조로 연결</b>합니다.</p>
+
+  <div class="journey-dual">
+    <div class="journey-col onsite">
+      <div class="tag">A · On-site Visitor Journey</div>
+      <h4>LA 현장 방문자</h4>
+      <ol>
+        <li><b>KCON 현장 방문</b>LA Convention Center 또는 Crypto.com Arena 내 QR 안내 확인</li>
+        <li><b>Pocket Twin Digital Check-in</b>QR 스캔 → KCON Digital Badge 획득 · 앱 설치 또는 기존 계정 연동</li>
+        <li><b>SOUL MAP Mission</b>K-Beauty / K-Food / K-Story / Fan Room 미션 수행 · 카테고리별 스탬프</li>
+        <li><b>Avatar Styling</b>KCON-inspired 아바타 룩 · 뷰티 아이템 · 룸 데코</li>
+        <li><b>Share</b>My KCON SOUL MAP 또는 포토 프레임 SNS 공유</li>
+      </ol>
+    </div>
+    <div class="journey-col remote">
+      <div class="tag">B · Remote Global Fan Journey</div>
+      <h4>비방문 글로벌 팬</h4>
+      <ol>
+        <li><b>KCON 공식 채널 인지</b>KCON 공식 SNS·웹사이트 통해 이벤트 인지</li>
+        <li><b>KCON Companion Room 입장</b>포켓트윈 내 KCON 시즌 컴패니언 룸 진입</li>
+        <li><b>SOUL CITY 미션 수행</b>SOUL CITY 테마 룸에서 K-Lifestyle 미션</li>
+        <li><b>Fan Reaction</b>공식 영상 송출 없이 공연 전후 리액션·응원 스탬프·친구 룸</li>
+        <li><b>My KCON SOUL MAP</b>개인 SOUL MAP 생성 · SNS 공유</li>
+        <li><b>Official CTA</b>KCON 공식 채널 CTA 클릭으로 공식 콘텐츠 소비 연결</li>
+      </ol>
+    </div>
+  </div>
+
+  <blockquote>두 여정은 분리되어 있지만 <em>같은 SOUL MAP 미션 구조와 같은 디지털 배지 시스템</em>을 공유. 현장 방문자에게는 "추가 디지털 자산", 비방문 팬에게는 "참여 가능한 글로벌 입구"가 됩니다.</blockquote>
+</section>
+
+<!-- A2 Activation Package -->
+<section id="a-activation" class="appendix">
+  <div class="page-num appendix"><span class="line"></span><span>Appendix A2 · Activation Package</span></div>
+  <h1 class="section-title">Activation <strong>Package</strong></h1>
+  <p class="section-subtitle">1년차 PoC 기준 6개 핵심 패키지</p>
+
+  <div class="package-grid">
+    <div class="package soul">
+      <div class="pkg-num">Package 01</div>
+      <h4>My SOUL CITY Room</h4>
+      <ul>
+        <li>KCON LA 2026 "Walk in SOUL CITY" 무드 아바타 룸</li>
+        <li>LA + K-Lifestyle 감성 결합 디지털 팬 공간</li>
+        <li>친구 초대·단체 셀카 모드 지원</li>
+      </ul>
+    </div>
+    <div class="package">
+      <div class="pkg-num">Package 02</div>
+      <h4>KCON Digital Badge</h4>
+      <ul>
+        <li>현장 QR 또는 온라인 참여로 획득하는 디지털 배지</li>
+        <li>KCON 참여 인증 · SNS 공유 유도</li>
+        <li>CJ ENM 승인 범위 내 KCON-branded 디자인</li>
+      </ul>
+    </div>
+    <div class="package cyan">
+      <div class="pkg-num">Package 03</div>
+      <h4>SOUL MAP Mission</h4>
+      <ul>
+        <li>K-Beauty · K-Food · K-Story · Fan Room 카테고리 미션</li>
+        <li>완료 시 개인 SOUL MAP 점진 완성</li>
+        <li>각 카테고리별 스탬프 또는 아이템 보상</li>
+      </ul>
+    </div>
+    <div class="package soul">
+      <div class="pkg-num">Package 04</div>
+      <h4>K-Lifestyle Avatar Items</h4>
+      <ul>
+        <li><b>K-Beauty</b> · 헤어 · 메이크업 · 스타일</li>
+        <li><b>K-Food</b> · 룸 데코 · 테이블 · 푸드 오브젝트</li>
+        <li><b>K-Story</b> · 카드 · 포스터 · 스토리 소품</li>
+        <li>아티스트 IP 미사용 · 자체 디자인 또는 CJ ENM 승인 범위 내 KCON-inspired</li>
+      </ul>
+    </div>
+    <div class="package">
+      <div class="pkg-num">Package 05</div>
+      <h4>KCON Photo Frame</h4>
+      <ul>
+        <li>현장 방문자·원격 팬 공통 사용 가능</li>
+        <li>CJ ENM 승인 범위 내 KCON-branded · KCON-inspired 구분</li>
+        <li>SNS 공유 시 KCON 해시태그 자동 노출</li>
+      </ul>
+    </div>
+    <div class="package cyan">
+      <div class="pkg-num">Package 06</div>
+      <h4>Fan Room Reaction</h4>
+      <ul>
+        <li>공식 영상 송출 없이 공연 전후 팬 리액션 룸</li>
+        <li>응원 스탬프 · 박수 · 친구 초대 · 단체 셀카</li>
+        <li>공식 시청은 KCON 지정 채널로 연결</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- A3 Official Channel Integration -->
+<section id="a-official" class="appendix">
+  <div class="page-num appendix"><span class="line"></span><span>Appendix A3 · Official Channel Integration</span></div>
+  <h1 class="section-title">Official Channel <strong>Integration</strong></h1>
+  <p class="section-subtitle">CJ ENM 지정 공식 채널과의 통합 구조</p>
+
+  <p>본 파트너십의 가장 중요한 원칙: <b>KCON 공식 시청 및 공식 콘텐츠 소비는 CJ ENM이 지정한 공식 채널을 통해서만 이루어집니다.</b> 포켓트윈은 그 공식 흐름을 보조하는 디지털 컴패니언으로 기능합니다.</p>
+
+  <div class="channel-roles">
+    <div class="role-card kcon-role">
+      <div class="tag">CJ ENM Official Channels</div>
+      <h3>KCON Primary Channels</h3>
+      <ul>
+        <li>KCON 공식 티켓팅</li>
+        <li>KCON 공식 콘텐츠 / 영상</li>
+        <li>Mnet Plus 또는 CJ ENM 지정 영상 채널</li>
+        <li>KCON 공식 SNS · 웹사이트</li>
+      </ul>
+    </div>
+    <div class="role-card pt-role">
+      <div class="tag">Pocket Twin · Digital Companion</div>
+      <h3>Companion Layer</h3>
+      <ul>
+        <li>아바타 룸 · SOUL MAP 미션</li>
+        <li>K-Lifestyle 아이템 · 포토 프레임</li>
+        <li>현장 QR 체크인 · 디지털 배지</li>
+        <li>UGC 생성 · 친구 룸</li>
+        <li><b>모든 공식 CTA → CJ ENM 지정 채널</b></li>
+      </ul>
+    </div>
+  </div>
+
+  <h2><span class="nb">A3.1</span>7가지 통합 기능</h2>
+  <ol>
+    <li><b>KCON Official CTA 버튼</b> · 모든 KCON 시즌 콘텐츠에 공식 채널 진입 CTA 노출</li>
+    <li><b>Ticket / Schedule / Official Content 링크</b> · 사용자 위치별 적절한 진입점 자동 라우팅</li>
+    <li><b>Mnet Plus 또는 CJ ENM 지정 영상 채널 CTA</b> · 공식 영상 시청 트래픽 직접 견인</li>
+    <li><b>본 행사 전 리마인드 푸시</b> · D-7 / D-1 / D-Day 자동 알림</li>
+    <li><b>행사 중 미션 알림</b> · K-Lifestyle 카테고리 미션 시간대별 알림</li>
+    <li><b>행사 후 공식 하이라이트·콘텐츠 연결</b> · 행사 후 공식 콘텐츠로 자연 연결</li>
+    <li><b>국가별 클릭·참여·공유 리포트 제공</b> · CJ ENM에 정기 리포트 형태로 공유</li>
+  </ol>
+
+  <blockquote><b>Principle</b> · 포켓트윈은 KCON 공식 영상·콘서트 실황을 직접 송출하지 않습니다. <em>모든 공식 시청 및 콘텐츠 소비는 CJ ENM이 지정한 공식 채널로 연결</em>합니다.</blockquote>
+</section>
+
+<!-- A4 On-site QR & Digital Badge -->
+<section id="a-qr" class="appendix">
+  <div class="page-num appendix"><span class="line"></span><span>Appendix A4 · On-site QR & Digital Badge</span></div>
+  <h1 class="section-title">On-site QR & <strong>Digital Badge</strong></h1>
+  <p class="section-subtitle">현장 방문자와 디지털 경험을 연결하는 구조</p>
+
+  <h2><span class="nb">A4.1</span>현장 QR 체크인 (협의 옵션)</h2>
+  <ul>
+    <li><b>LA Convention Center 내 QR 삽입 가능성 검토</b> · KCON 체험존·포스터·파트너 부스·안내물 등</li>
+    <li><b>QR 스캔 시</b> · 포켓트윈 KCON Digital Badge 또는 SOUL MAP 첫 스탬프 즉시 지급</li>
+    <li><b>신규 설치 / 기존 계정 자동 연동</b> · 사용자 마찰 최소화</li>
+  </ul>
+  <div class="assumption-note"><b>Note</b> · <em>현장 QR 삽입은 확정이 아닌 협의 옵션</em>입니다. CJ ENM 현장 운영팀과의 사전 협의를 거쳐 가능 여부·범위를 확정. 현장 QR이 불가할 경우 온라인 QR / 공식 채널 CTA 대체안 운영 가능.</div>
+
+  <h2><span class="nb">A4.2</span>Digital Badge 시스템</h2>
+  <p>참여 행동에 따라 디지털 배지가 단계적으로 발급되어, 사용자의 <em>"내 KCON 참여 기록"</em>이 영구 자산으로 남습니다.</p>
+
+  <div class="badge-grid">
+    <div class="badge-card"><div class="b-name">KCON LA 2026 Visitor</div><div class="b-cond">현장 QR 체크인 시</div></div>
+    <div class="badge-card"><div class="b-name">SOUL CITY Explorer</div><div class="b-cond">SOUL MAP 진입 시</div></div>
+    <div class="badge-card"><div class="b-name">K-Beauty Mission</div><div class="b-cond">K-Beauty 미션 완료</div></div>
+    <div class="badge-card"><div class="b-name">K-Food Mission</div><div class="b-cond">K-Food 미션 완료</div></div>
+    <div class="badge-card"><div class="b-name">K-Story Mission</div><div class="b-cond">K-Story 미션 완료</div></div>
+    <div class="badge-card"><div class="b-name">Remote Fan Participant</div><div class="b-cond">원격 미션 참여 시</div></div>
+  </div>
+
+  <h2><span class="nb">A4.3</span>Reward Logic & Data Report</h2>
+  <ul>
+    <li><b>Reward</b> · 현장 QR 체크인 보상 · 미션 완료 보상 · 친구 초대 보상 · SNS 공유 보상</li>
+    <li><b>CJ ENM 공유 데이터</b> · QR 스캔 수 · 신규 설치 수 · 미션 완료율 · 국가별 참여 · 현장 vs 원격 비율</li>
+  </ul>
+</section>
+
+<!-- A5 KPI Dashboard -->
+<section id="a-kpi" class="appendix">
+  <div class="page-num appendix"><span class="line"></span><span>Appendix A5 · KPI Dashboard</span></div>
+  <h1 class="section-title">KPI <strong>Dashboard</strong></h1>
+  <p class="section-subtitle">CJ ENM KPI · Pocket Twin Internal KPI 분리 운영</p>
+
+  <div class="kpi-dashboard">
+    <h3>● CJ ENM / KCON Partnership KPI (1차 가치)</h3>
+    <div class="kpi-row"><div class="cat">KCON Reach</div><div class="metric-name">KCON Companion 페이지/룸 노출</div><div class="target">500,000 – 1,000,000</div></div>
+    <div class="kpi-row"><div class="cat">Fan Mission</div><div class="metric-name">SOUL MAP 미션 참여</div><div class="target">50,000 – 150,000</div></div>
+    <div class="kpi-row"><div class="cat">On-site</div><div class="metric-name">현장 QR 체크인 (협의 옵션 가정)</div><div class="target">5,000 – 20,000</div></div>
+    <div class="kpi-row"><div class="cat">Remote</div><div class="metric-name">비방문 팬 디지털 참여</div><div class="target">30,000 – 100,000</div></div>
+    <div class="kpi-row"><div class="cat">UGC</div><div class="metric-name">포토 프레임 / 아바타 룩 생성</div><div class="target">30,000 – 100,000</div></div>
+    <div class="kpi-row"><div class="cat">Social Share</div><div class="metric-name">SNS 공유 수 (외부 플랫폼)</div><div class="target">10,000 – 50,000</div></div>
+    <div class="kpi-row"><div class="cat">Official CTA</div><div class="metric-name">KCON 공식 채널·티켓·콘텐츠 클릭</div><div class="target">10,000 – 50,000</div></div>
+    <div class="kpi-row"><div class="cat">Brand Safety</div><div class="metric-name">신고 콘텐츠 처리 SLA (24h)</div><div class="target">95%+</div></div>
+  </div>
+
+  <div class="kpi-dashboard" style="background:#FAF5FF;border-color:var(--soul);">
+    <h3 style="color:var(--soul-deep);">○ Pocket Twin Internal KPI (부수 기대 효과)</h3>
+    <div class="kpi-row"><div class="cat">Acquisition</div><div class="metric-name">영문판 신규 설치 / 가입 기여</div><div class="target">시즌 기여분</div></div>
+    <div class="kpi-row"><div class="cat">Activation</div><div class="metric-name">D+7 재방문율</div><div class="target">25% – 35%</div></div>
+    <div class="kpi-row"><div class="cat">Monetization</div><div class="metric-name">KCON-inspired 아이템 구매 전환율</div><div class="target">3% – 7%</div></div>
+    <div class="kpi-row"><div class="cat">Community</div><div class="metric-name">친구 초대 수 / 룸 생성 수 / 체류시간</div><div class="target">시즌 누적</div></div>
+  </div>
+
+  <div class="assumption-note"><b>Note</b> · 위 수치는 1년차 PoC 운영을 위한 <em>초기 가정치</em>. 실제 목표는 포켓트윈 내부 데이터 및 CJ ENM 협의를 거쳐 확정합니다. <em>Initial assumption, subject to validation with CJ ENM and internal data.</em></div>
+
+  <div class="doc-footer">
+    <p><b>Document</b> · KCON LA 2026 × Pocket Twin Digital Companion Proposal</p>
+    <p><b>For</b> · CJ ENM / KCON Partnership Team</p>
+    <p><b>Prepared by</b> · Pocket Twin · Marketing & Partnerships · May 2026</p>
+    <p class="note">This proposal is shared as an initial discussion document. All figures, scope, and commercial terms are subject to validation and mutual agreement.</p>
+    <div class="draft">Draft for Partnership Discussion · v2.0</div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<script>
+const links = document.querySelectorAll('.toc a');
+const sections = document.querySelectorAll('section[id]');
+function updateActive(){
+  const scrollPos = window.scrollY + 100;
+  let current = null;
+  sections.forEach(sec => { if(sec.offsetTop <= scrollPos) current = sec.id; });
+  links.forEach(link => { link.classList.toggle('active', link.getAttribute('href') === '#' + current); });
+}
+window.addEventListener('scroll', updateActive);
+updateActive();
+</script>
+
+</body>
+</html>
